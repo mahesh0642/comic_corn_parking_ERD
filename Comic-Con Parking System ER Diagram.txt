@@ -1,0 +1,63 @@
+vehicle [icon: truck, color: blue] {
+  vehicle_id int pk
+  number_plate varchar
+  color varchar
+  vehicle_category_id int
+}
+
+vehicle_category [icon: tag, color: green] {
+  vehicle_category_id int pk
+  category_name varchar
+}
+
+parking_zone [icon: map, color: orange] {
+  zone_id int pk
+  zone_name varchar
+}
+
+parking_spot [icon: parking, color: purple] {
+  parking_spot_id int pk
+  spot_number varchar
+  zone_id int
+  spot_category_id int
+  is_available boolean
+}
+
+parking_session [icon: clock, color: red] {
+  session_id int pk
+  vehicle_id int
+  parking_spot_id int
+  entry_time datetime
+  exit_time datetime
+}
+
+payment[icon:  credit-card, color: green]{
+  payment_id int pk
+  session_id int
+  amount float
+  payment_status varchar
+  payment_method varChar
+}
+
+parking_ticket[icon: ticket, color: yellow]{
+  ticket_id int pk
+  session_id int
+  issue_time datetime
+}
+
+spot_category [icon: layers, color: pink]{
+  spot_category_id int pk
+  category_name varchar
+}
+
+vehicle.vehicle_category_id > vehicle_category.vehicle_category_id
+
+parking_spot.zone_id > parking_zone.zone_id
+parking_spot.spot_category_id > spot_category.spot_category_id
+
+parking_session.vehicle_id > vehicle.vehicle_id
+parking_session.parking_spot_id > parking_spot.parking_spot_id
+
+parking_ticket.session_id > parking_session.session_id
+payment.session_id > parking_session.session_id
+
